@@ -1,10 +1,16 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { useEffect, useState } from "react";
 import { useLanguage } from "./LanguageContext";
 
 export default function Hero() {
   const { t } = useLanguage();
+  const [isMobile, setIsMobile] = useState(false);
+
+  useEffect(() => {
+    setIsMobile(window.innerWidth < 768);
+  }, []);
 
   const scrollTo = (id: string) => {
     const el = document.getElementById(id);
@@ -19,18 +25,21 @@ export default function Hero() {
       {/* Soft gradient blobs */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
         <motion.div
-          animate={{ scale: [1, 1.2, 1], x: [0, 30, 0], y: [0, -20, 0] }}
+          animate={isMobile ? {} : { scale: [1, 1.2, 1], x: [0, 30, 0], y: [0, -20, 0] }}
           transition={{ duration: 14, repeat: Infinity, ease: "easeInOut" }}
+          style={{ willChange: "transform" }}
           className="absolute top-[-15%] right-[-5%] w-[700px] h-[700px] rounded-full bg-[#C4857F]/10 blur-[120px]"
         />
         <motion.div
-          animate={{ scale: [1, 1.3, 1], x: [0, -40, 0], y: [0, 30, 0] }}
+          animate={isMobile ? {} : { scale: [1, 1.3, 1], x: [0, -40, 0], y: [0, 30, 0] }}
           transition={{ duration: 18, repeat: Infinity, ease: "easeInOut", delay: 3 }}
+          style={{ willChange: "transform" }}
           className="absolute bottom-[-20%] left-[-10%] w-[600px] h-[600px] rounded-full bg-[#D4A8A4]/10 blur-[100px]"
         />
         <motion.div
-          animate={{ scale: [1, 1.15, 1], opacity: [0.06, 0.12, 0.06] }}
+          animate={isMobile ? {} : { scale: [1, 1.15, 1], opacity: [0.06, 0.12, 0.06] }}
           transition={{ duration: 10, repeat: Infinity, ease: "easeInOut", delay: 1 }}
+          style={{ willChange: "transform" }}
           className="absolute top-[40%] left-[20%] w-[400px] h-[400px] rounded-full bg-[#E8C9C0]/20 blur-[80px]"
         />
       </div>
